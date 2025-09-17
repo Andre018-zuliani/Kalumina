@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail - Joyin: The Children's Center</title>
+    <link rel="icon" href="img/kalumina-favicon.png" type="image/png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/detail.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Tambahkan Pustaka Leaflet.js untuk Peta -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <div id="mobile-nav" class="nav-overlay">
+      <a href="javascript:void(0)" class="close-btn" id="close-nav-btn"
+        >&times;</a
+      >
+      <div class="nav-overlay-content">
+        <a href="index.html">HOME PAGE</a>
+        <a href="index.html#about-us">ABOUT US</a>
+        <a href="#">EXPLORE SERVICES</a>
+        <a href="form.html" class="nav-blue-bg"
+          >AI PROFILING AND RECOMMENDATION</a
+        >
+        <a href="index.html#find-community" class="nav-blue-bg"
+          >FIND YOUR COMMUNITY</a
+        >
+        <a href="index.html#connect-experts" class="nav-blue-bg"
+          >CONNECT WITH EXPERTS</a
+        >
+      </div>
+    </div>
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="img/logo.png" alt="Kalumina Logo" class="logo-icon-img" />
+          <div class="logo-text">
+            <span class="brand-name">Kalumina</span>
+            <span class="tagline"
+              >Special needs personalized care. United community. Brighter
+              outcomes.</span
+            >
+          </div>
+        </a>
+        <nav>
+          <div class="nav-icons">
+            <div class="language-switcher">
+              <a href="#" class="lang-option" data-lang="en"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/512px-Flag_of_the_United_States.svg.png"
+                  alt="English"
+                  class="flag-icon"
+              /></a>
+              <a href="#" class="lang-option" data-lang="id"
+                ><img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Indonesia.svg/512px-Flag_of_Indonesia.svg.png"
+                  alt="Indonesia"
+                  class="flag-icon"
+              /></a>
+            </div>
+            <i class="fas fa-bars menu-icon"></i>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="detail-main">
+      <div class="hero-detail-section">
+        <div class="hero-overlay">
+          <div class="hero-header-bar">
+            <a href="profilling.html" class="back-button"
+              ><i class="fas fa-arrow-left"></i>
+              <span class="lang-en">Back to Recommendations</span
+              ><span class="lang-id" style="display: none"
+                >Kembali ke Rekomendasi</span
+              ></a
+            >
+            <div class="action-buttons">
+              <button class="icon-button">
+                <i class="fas fa-share-alt"></i>
+              </button>
+              <button class="icon-button">
+                <i class="fas fa-ellipsis-v"></i>
+              </button>
+            </div>
+          </div>
+          <div class="hero-content-area">
+            <h1 id="detail-name"></h1>
+            <span id="detail-type" class="category-tag"></span>
+            <span id="photo-count" class="photo-count"
+              ><i class="fas fa-camera"></i> 0/0</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="container detail-content-container">
+        <div class="location-info-bar">
+          <p id="detail-location-header">
+            <i class="fas fa-map-marker-alt"></i>
+          </p>
+        </div>
+
+        <div class="our-programs-section">
+          <h2>
+            <span class="lang-en">Our Programs:</span
+            ><span class="lang-id" style="display: none">Program Kami:</span>
+          </h2>
+          <div id="detail-therapies" class="program-tags"></div>
+        </div>
+
+        <section id="about" class="content-section">
+          <h2>
+            <span class="lang-en">About Us</span
+            ><span class="lang-id" style="display: none">Tentang Kami</span>
+          </h2>
+          <p id="detail-about"></p>
+          <div class="we-support">
+            <h3>
+              <span class="lang-en">We Support:</span
+              ><span class="lang-id" style="display: none"
+                >Kami Mendukung:</span
+              >
+            </h3>
+            <ul id="detail-supported-list"></ul>
+          </div>
+        </section>
+
+        <section id="facilities" class="content-section">
+          <h2>
+            <span class="lang-en">Facilities</span
+            ><span class="lang-id" style="display: none">Fasilitas</span>
+          </h2>
+          <div id="facilities-grid" class="facilities-grid"></div>
+        </section>
+
+        <section id="photo-tour" class="content-section">
+          <h2>
+            <span class="lang-en">Photo Tour</span
+            ><span class="lang-id" style="display: none">Tur Foto</span>
+          </h2>
+          <div id="photo-tour-placeholder" class="photo-tour-placeholder">
+            <button class="prev-arrow">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="next-arrow">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </section>
+
+        <section id="location" class="content-section">
+          <h2>
+            <span class="lang-en">Location</span
+            ><span class="lang-id" style="display: none">Lokasi</span>
+          </h2>
+          <p id="detail-address" class="address">
+            <i class="fas fa-map-marker-alt"></i>
+          </p>
+          <div id="map" class="map-placeholder"></div>
+        </section>
+
+        <section id="services" class="content-section">
+          <h2>
+            <span class="lang-en">Services</span
+            ><span class="lang-id" style="display: none">Layanan</span>
+          </h2>
+          <div id="services-list"></div>
+        </section>
+
+        <section id="testimonials" class="content-section">
+          <h2>
+            <span class="lang-en">Testimonials</span
+            ><span class="lang-id" style="display: none">Testimoni</span>
+          </h2>
+          <div id="testimonials-container">
+            <!-- Testimonials will be injected here by JS -->
+          </div>
+        </section>
+
+        <section id="accreditations" class="content-section">
+          <h2>
+            <span class="lang-en">Accreditations</span
+            ><span class="lang-id" style="display: none">Akreditasi</span>
+          </h2>
+          <!-- Content for accreditations can be added here -->
+        </section>
+      </div>
+    </main>
+
+    <div class="fixed-footer-button">
+      <a id="book-now-button" href="#"
+        ><span class="lang-en">Book Consultation Now</span
+        ><span class="lang-id" style="display: none"
+          >Jadwalkan Konsultasi Sekarang</span
+        ></a
+      >
+    </div>
+
+    <script src="js/script.js"></script>
+    <!-- Tambahkan Pustaka Leaflet.js untuk Peta -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="js/database.js"></script>
+    <script src="js/detail.js"></script>
+  </body>
+</html>

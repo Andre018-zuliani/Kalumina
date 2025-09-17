@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Recommendations - Kalumina</title>
+    <link rel="icon" href="img/kalumina-favicon.png" type="image/png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/recommendation.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="mobile-nav" class="nav-overlay">
+      <a href="javascript:void(0)" class="close-btn" id="close-nav-btn"
+        >&times;</a
+      >
+      <div class="nav-overlay-content">
+        <a href="index.html">HOME PAGE</a>
+        <a href="index.html#about-us">ABOUT US</a>
+        <a href="#">EXPLORE SERVICES</a>
+        <a href="form.html" class="nav-blue-bg"
+          >AI PROFILING AND RECOMMENDATION</a
+        >
+        <a href="index.html#find-community" class="nav-blue-bg"
+          >FIND YOUR COMMUNITY</a
+        >
+        <a href="index.html#connect-experts" class="nav-blue-bg"
+          >CONNECT WITH EXPERTS</a
+        >
+      </div>
+    </div>
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="img/logo.png" alt="Kalumina Logo" class="logo-icon-img" />
+          <div class="logo-text">
+            <span class="brand-name">Kalumina</span>
+            <span class="tagline"
+              >Special needs personalized care. United community. Brighter
+              outcomes.</span
+            >
+          </div>
+        </a>
+        <nav>
+          <div class="nav-icons">
+            <div class="language-switcher">
+              <a href="#" class="lang-option" data-lang="en">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/512px-Flag_of_the_United_States.svg.png"
+                  alt="English"
+                  class="flag-icon"
+                />
+              </a>
+              <a href="#" class="lang-option" data-lang="id">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Indonesia.svg/512px-Flag_of_Indonesia.svg.png"
+                  alt="Indonesia"
+                  class="flag-icon"
+                />
+              </a>
+            </div>
+            <i class="fas fa-bars menu-icon"></i>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="recommendation-main">
+      <div class="page-header">
+        <div class="container">
+          <h1>Our Recommendations For You</h1>
+          <p>
+            Based on your profile, we've curated a list of trusted centers and
+            experts. Explore your options and take the next step in your special
+            journey.
+          </p>
+        </div>
+      </div>
+
+      <section class="search-filter-section">
+        <div class="container">
+          <div class="search-bar">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search for schools or therapy centers.."
+            />
+          </div>
+          <div class="filter-bar">
+            <select id="serviceFilter">
+              <option value="" disabled selected>Select service type</option>
+            </select>
+            <select id="locationFilter">
+              <option value="" disabled selected>Select location</option>
+            </select>
+            <select id="budgetFilter">
+              <option value="" disabled selected>Select budget range</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="recommendation-section">
+          <h2>Recommended For You</h2>
+          <div id="recommendation-grid" class="recommendation-grid">
+            <!-- Recommendation cards will be injected here by JavaScript -->
+          </div>
+          <div
+            id="no-results-message"
+            style="display: none; text-align: center; padding: 40px 0"
+          >
+            <h3>No recommendations match your criteria.</h3>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/recommendations.js"></script>
+  </body>
+</html>

@@ -1,0 +1,410 @@
+/* Styling untuk Halaman Detail */
+body {
+  background-color: #f0f2f5;
+}
+
+/* Header/Hero Section Detail */
+.hero-detail-section {
+  position: relative;
+  height: 250px; /* Tinggi gambar background */
+  background-image: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.4),
+      rgba(0, 0, 0, 0.6)
+    ),
+    url("../img/gallery/default-hero.jpg"); /* Gambar default */
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 5%;
+}
+
+.hero-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.back-button {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.back-button i {
+  font-size: 18px;
+}
+
+.action-buttons .icon-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.hero-content-area {
+  width: 100%;
+  text-align: left;
+  position: relative;
+  padding-bottom: 20px;
+}
+.hero-content-area h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.category-tag {
+  background-color: var(--accent-orange);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  display: inline-block;
+  margin-top: 10px;
+}
+.photo-count {
+  position: absolute;
+  bottom: 20px;
+  right: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Main Content Container */
+.detail-content-container {
+  padding: 0 5%;
+  margin-top: -30px; /* Tarik ke atas menutupi hero section sedikit */
+  position: relative;
+  z-index: 10;
+}
+
+.location-info-bar {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+.location-info-bar p {
+  margin: 0;
+}
+.location-info-bar i {
+  font-size: 20px;
+}
+
+/* Styling untuk "Our Programs" Section */
+.our-programs-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+.our-programs-section h2 {
+  margin-top: 0;
+  font-size: 18px;
+  color: var(--primary-blue);
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.program-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.program-tags span {
+  background-color: var(--primary-blue);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* General Content Sections */
+.content-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+.content-section h2 {
+  margin-top: 0;
+  font-size: 18px;
+  color: var(--primary-blue);
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+/* About Us Section specifics */
+.we-support {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+.we-support h3 {
+  margin-top: 0;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 10px;
+}
+.we-support ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.we-support li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-grey);
+  font-size: 14px;
+}
+.we-support li i {
+  color: var(--accent-green);
+}
+
+/* Facilities Section */
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+.facilities-grid div {
+  background-color: #e6f7ff;
+  border: 1px solid #91d5ff;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.facilities-grid i {
+  font-size: 24px;
+  color: var(--primary-blue);
+}
+
+/* Photo Tour Section */
+.photo-tour-placeholder {
+  height: 180px; /* Tinggi placeholder gambar */
+  background-color: #e9ecef;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background-size: cover;
+  background-position: center;
+}
+.photo-tour-placeholder button {
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Location Section */
+.address {
+  font-weight: 500;
+  color: var(--text-grey);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.address i {
+  font-size: 18px;
+  color: var(--accent-red);
+  margin-top: 3px;
+}
+.map-placeholder {
+  width: 100%;
+  height: 200px;
+  background-color: #e9ecef;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* Services Section */
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+.service-item:last-child {
+  border-bottom: none;
+}
+.service-item span {
+  font-weight: 500;
+  color: #333;
+}
+.read-more-btn {
+  background-color: #e6f7ff;
+  color: var(--primary-blue);
+  border: 1px solid var(--primary-blue);
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Testimonials Section */
+.testimonial-card {
+  background-color: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px; /* Add margin for multiple cards */
+}
+.testimonial-text {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-style: italic;
+  color: #555;
+}
+.testimonial-author {
+  text-align: right;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Accreditations Section */
+.accreditation-item {
+  margin-bottom: 20px;
+}
+.accreditation-item h3 {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 10px;
+}
+.accreditation-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+}
+.accreditation-logos img {
+  height: 40px; /* Ukuran logo */
+  width: auto;
+  object-fit: contain;
+}
+
+/* Fixed Footer Button */
+.fixed-footer-button {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  padding: 15px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  z-index: 1000;
+}
+.fixed-footer-button a {
+  background-color: var(--accent-green);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 18px;
+  display: inline-block;
+}
+
+/* Adjust main padding to prevent content from being hidden by fixed footer */
+.detail-main {
+  padding-bottom: 100px; /* Sesuaikan dengan tinggi footer */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .we-support ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-detail-section {
+    height: 200px;
+    padding: 15px 5%;
+  }
+  .hero-content-area h1 {
+    font-size: 24px;
+  }
+  .category-tag {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+  .photo-count {
+    bottom: 10px;
+    right: 5%;
+  }
+
+  .detail-content-container {
+    padding: 0 3%;
+  }
+  .location-info-bar {
+    padding: 12px 15px;
+  }
+
+  .program-tags span {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-placeholder {
+    height: 150px;
+  }
+  .fixed-footer-button a {
+    padding: 12px 30px;
+    font-size: 16px;
+  }
+  .detail-main {
+    padding-bottom: 80px; /* Sesuaikan lagi */
+  }
+}

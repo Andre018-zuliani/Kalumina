@@ -1,99 +1,233 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Menargetkan form berdasarkan ID-nya
   const form = document.getElementById("aiProfileForm");
 
-  // Menambahkan listener hanya pada event 'submit' form
-  form.addEventListener("submit", function (event) {
-    // Mencegah form mengirim data secara default (agar halaman tidak refresh)
+  // --- Guardian Circle Button Logic ---
+  const scaleButtons = document.querySelectorAll(".scale-btn");
+  scaleButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      scaleButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+    });
+  });
+
+  const binaryButtons = document.querySelectorAll(".btn-binary");
+  binaryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      binaryButtons.forEach((btn) => {
+        btn.classList.remove("active", "yes", "no");
+      });
+      button.classList.add("active");
+      if (button.dataset.value === "yes") {
+        button.classList.add("yes");
+      } else {
+        button.classList.add("no");
+      }
+    });
+  });
+
+  // --- Form Submission Logic ---
+  form.addEventListener("submit", async function (event) {
+    // NOTE: Logika fetch ke backend dihapus dan diganti dengan logika lokal.
     event.preventDefault();
 
-    // Menghapus error style sebelumnya (jika ada)
-    clearErrors();
-
-    // Melakukan validasi, dan langsung mengambil tindakan berdasarkan hasilnya
     if (validateForm()) {
-      // Jika validasi berhasil:
-      // 1. Kumpulkan data dari form
-      const formData = getFormData();
+      // Kumpulkan data dari form menjadi sebuah objek
+      const userProfile = {
+        childAge: form.elements.childAge.value,
+        location: form.elements.location.value,
+        specialConditions: form.elements.specialConditions.value,
+        budget: form.elements.budget.value,
+        priorityServices: form.elements.priorityServices.value,
+        conditionKnowledge:
+          document.querySelector(".scale-btn.active")?.dataset.value,
+        hasConsulted:
+          document.querySelector(".btn-binary.active")?.dataset.value,
+      };
 
-      // 2. Ubah objek data menjadi string kueri untuk URL
-      // (Ini menangani nilai ganda seperti checkbox secara otomatis)
-      const params = new URLSearchParams();
-      for (const key in formData) {
-        if (Array.isArray(formData[key])) {
-          formData[key].forEach((value) => params.append(key, value));
-        } else {
-          params.append(key, formData[key]);
-        }
+      // --- LOGIKA REKOMENDASI LOKAL (PENGGANTI BACKEND) ---
+      // Pastikan file js/database.js sudah di-load di form.html
+      // Untuk ini, kita perlu menambahkan <script src="js/database.js"></script> di form.html
+
+      if (typeof database === "undefined") {
+        alert(
+          "Database file (js/database.js) is not loaded. Please check your HTML file."
+        );
+        return;
       }
-      const queryString = params.toString();
 
-      // 3. Arahkan pengguna ke halaman profilling.html dengan membawa data
-      window.location.href = `profilling.html?${queryString}`;
+      const allProviders = Object.keys(database).map((key) => ({
+        providerId: key,
+        ...database[key],
+      }));
+
+      const scoredProviders = allProviders.map((provider) => {
+        let score = 0;
+        const weights = {
+          location: 15,
+          priority: 12,
+          budget: 8,
+          specialCondition: 10,
+        };
+
+        // 1. Pencocokan Lokasi
+        const providerCity = provider.location
+          .split(",")[1]
+          ?.trim()
+          .toLowerCase();
+        if (
+          providerCity &&
+          userProfile.location.includes(providerCity.split("-")[0])
+        ) {
+          score += weights.location;
+        }
+
+        // 2. Pencocokan Tipe Layanan Prioritas
+        const typeMap = {
+          schools: "school",
+          therapy: "therapy",
+          hospitals: "hospital",
+          clinics: "clinic",
+        };
+        const priorityKeyword = typeMap[userProfile.priorityServices];
+        if (
+          priorityKeyword &&
+          provider.type.toLowerCase().includes(priorityKeyword)
+        ) {
+          score += weights.priority;
+        }
+
+        // 3. Pencocokan Budget (asumsi dari data statis)
+        const budgetMap = {
+          "Joyin: The Children's Centre": "3-5jt",
+          "Akari Autism Center (Rawasari Branch)": "1-3jt",
+          "Autism Recovery Network": ">5jt",
+          "JCDC (My Jakarta Child Development Center)": "3-5jt",
+        };
+        const providerBudget = budgetMap[provider.name];
+        if (providerBudget && providerBudget === userProfile.budget) {
+          score += weights.budget;
+        }
+
+        // 4. Pencocokan Kondisi Spesifik
+        const conditionMap = {
+          asd: ["aba", "autism", "sensory"],
+          adhd: ["behavioral", "attention"],
+          "down-syndrome": ["developmental", "speech"],
+        };
+        const relevantServices =
+          conditionMap[userProfile.specialConditions] || [];
+        if (
+          provider.services.some((service) =>
+            relevantServices.some((keyword) =>
+              service.toLowerCase().includes(keyword)
+            )
+          )
+        ) {
+          score += weights.specialCondition;
+        }
+
+        return { ...provider, score };
+      });
+
+      // Urutkan provider berdasarkan skor
+      const recommendedProviders = scoredProviders.sort(
+        (a, b) => b.score - a.score
+      );
+
+      // Simpan hasil rekomendasi di localStorage
+      localStorage.setItem(
+        "recommendations",
+        JSON.stringify(recommendedProviders.slice(0, 10)) // Ambil 10 terbaik
+      );
+      localStorage.setItem("userProfile", JSON.stringify(userProfile));
+
+      // Arahkan ke halaman profilling
+      window.location.href = "profilling.html";
     } else {
-      // Jika validasi gagal, beri peringatan kepada pengguna
-      alert("Harap isi semua kolom yang wajib diisi (*).");
+      // Tidak perlu alert lagi, karena pesan error akan muncul di bawah input
     }
   });
 
-  // Fungsi untuk memvalidasi input form
   function validateForm() {
+    // Hapus pesan error sebelumnya dari elemen
+    document
+      .querySelectorAll(".form-group, .scale-buttons, .binary-buttons")
+      .forEach((el) => el.classList.remove("error-highlight"));
+    document
+      .querySelectorAll(".error-message")
+      .forEach((el) => (el.style.display = "none"));
+
     let isValid = true;
 
-    // 1. Validasi Usia Anak
-    const childAge = document.getElementById("child-age");
-    if (childAge.value === "") {
+    // Fungsi helper untuk menandai error dan menampilkan pesan
+    const markError = (element, message) => {
       isValid = false;
-      childAge.classList.add("input-error");
-    }
-
-    // 2. Validasi Kondisi/Kebutuhan Khusus (minimal 1 dipilih)
-    const conditions = document.querySelectorAll(
-      'input[name="conditions"]:checked'
-    );
-    if (conditions.length === 0) {
-      isValid = false;
-      document
-        .getElementById("conditions-wrapper")
-        .classList.add("input-error");
-    }
-
-    // 3. Validasi Layanan Prioritas (minimal 1 dipilih)
-    const services = document.querySelectorAll(
-      'input[name="services"]:checked'
-    );
-    if (services.length === 0) {
-      isValid = false;
-      document.getElementById("services-wrapper").classList.add("input-error");
-    }
-
-    return isValid;
-  }
-
-  // Fungsi untuk mengumpulkan semua data dari form menjadi satu objek
-  function getFormData() {
-    const selectedConditions = Array.from(
-      document.querySelectorAll('input[name="conditions"]:checked')
-    ).map((cb) => cb.value);
-
-    const selectedServices = Array.from(
-      document.querySelectorAll('input[name="services"]:checked')
-    ).map((cb) => cb.value);
-
-    const data = {
-      childAge: document.getElementById("child-age").value,
-      location: document.getElementById("location").value,
-      specialConditions: selectedConditions,
-      budget: document.getElementById("budget").value,
-      priorityServices: selectedServices,
+      // Menemukan parent .form-group atau elemen itu sendiri untuk diberi highlight
+      const container = element.closest(
+        ".form-group, .scale-buttons, .binary-buttons"
+      );
+      if (container) {
+        container.classList.add("error-highlight");
+        let errorEl = container.querySelector(".error-message");
+        if (!errorEl) {
+          errorEl = document.createElement("div");
+          errorEl.className = "error-message";
+          // Untuk radio/checkbox, letakkan setelah wrapper
+          if (
+            container.classList.contains("radio-wrapper") ||
+            container.id === "conditions-wrapper" ||
+            container.id === "services-wrapper"
+          ) {
+            container.parentNode.appendChild(errorEl);
+          } else {
+            container.appendChild(errorEl);
+          }
+        }
+        errorEl.textContent = message;
+        errorEl.style.display = "block";
+      }
     };
 
-    return data;
-  }
+    // Validasi custom buttons
+    if (!document.querySelector(".scale-btn.active")) {
+      markError(
+        document.querySelector(".scale-buttons"),
+        "Please select a value."
+      );
+    }
+    if (!document.querySelector(".btn-binary.active")) {
+      markError(
+        document.querySelector(".binary-buttons"),
+        "Please select an option."
+      );
+    }
+    if (!document.getElementById("understand").checked) {
+      markError(
+        document.getElementById("understand"),
+        "Please confirm you understand."
+      );
+    }
 
-  // Fungsi untuk membersihkan semua highlight error dari form
-  function clearErrors() {
-    const errorElements = document.querySelectorAll(".input-error");
-    errorElements.forEach((el) => el.classList.remove("input-error"));
+    // Validasi field standar
+    const childAge = document.getElementById("child-age");
+    if (childAge.value === "") markError(childAge, "Child's age is required.");
+
+    const location = document.getElementById("location");
+    if (location.value === "") markError(location, "Location is required.");
+
+    if (!form.elements.specialConditions.value)
+      markError(
+        document.getElementById("conditions-wrapper"),
+        "Please select a condition."
+      );
+    if (!form.elements.priorityServices.value)
+      markError(
+        document.getElementById("services-wrapper"),
+        "Please select a priority service."
+      );
+
+    // Budget tidak wajib, jadi tidak divalidasi
+
+    return isValid;
   }
 });

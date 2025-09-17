@@ -1,0 +1,258 @@
+/* Styling untuk Halaman Booking */
+.booking-main {
+  background-color: #f0f2f5;
+  padding: 40px 0;
+}
+
+.booking-main .container {
+  max-width: 800px;
+}
+
+.booking-main h1 {
+  text-align: center;
+  color: var(--primary-blue);
+  margin-bottom: 30px;
+}
+
+.booking-for-container {
+  text-align: center;
+  margin-bottom: 25px;
+  background-color: #e6f7ff;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #91d5ff;
+}
+.booking-for-label {
+  font-size: 14px;
+  color: var(--text-grey);
+}
+.booking-for-container h2 {
+  margin: 5px 0 0 0;
+  font-size: 22px;
+  color: var(--primary-blue);
+}
+
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  position: relative;
+}
+.progress-bar::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background-color: #ccc;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.step span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ccc;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+.step.active span {
+  background-color: var(--primary-blue);
+}
+.step p {
+  margin: 5px 0 0 0;
+  font-size: 14px;
+  color: #aaa;
+}
+.step.active p {
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+
+.form-section {
+  background-color: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 25px;
+}
+
+/* Sembunyikan semua step content secara default */
+.step-content {
+  display: none;
+}
+.step-content.active {
+  display: block;
+}
+
+.form-section h2 {
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Gaya untuk input yang tidak valid */
+input.error,
+select.error {
+  border-color: var(--accent-red);
+}
+
+.date-picker {
+  display: flex;
+  gap: 10px;
+}
+.date-picker select {
+  flex: 1;
+}
+
+.time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.time-slot {
+  padding: 10px 15px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.time-slot.active,
+.time-slot:hover {
+  background-color: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+
+.session-duration {
+  font-weight: 500;
+}
+.radio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.fee-summary {
+  padding: 20px;
+}
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.fee-row.total {
+  font-weight: bold;
+  font-size: 18px;
+  border-top: 2px solid #333;
+  padding-top: 10px;
+}
+
+.cancellation-policy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+.cancellation-policy input {
+  margin-right: 10px;
+}
+
+.payment-section p {
+  text-align: center;
+}
+.payment-box {
+  text-align: center;
+}
+.qris-title {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+.qris-placeholder {
+  width: 200px;
+  height: 200px;
+  background-color: #e9ecef;
+  margin: 0 auto;
+  border: 1px solid #ccc; /* Tetap ada untuk fallback */
+}
+.qris-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 30px;
+}
+.action-buttons .btn {
+  padding: 15px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn-prev {
+  background-color: #f8f9fa;
+  color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+.btn-next {
+  background-color: var(--primary-blue);
+  color: white;
+}
+.btn-confirm {
+  background-color: var(--accent-green);
+  color: white;
+}
+.btn-cancel {
+  background-color: #f8f9fa;
+  color: var(--accent-red);
+  border: 1px solid var(--accent-red);
+}
+
+@media (max-width: 600px) {
+  .progress-bar p {
+    display: none; /* Sembunyikan teks di mobile agar lebih rapi */
+  }
+}

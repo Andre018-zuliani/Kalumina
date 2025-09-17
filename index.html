@@ -4,145 +4,274 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kalumina - AI-Powered Support</title>
+    <link rel="icon" href="img/kalumina-favicon.png" type="image/png" />
     <link rel="stylesheet" href="css/style.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
     />
   </head>
   <body>
     <header>
       <div class="container">
         <a href="index.html" class="logo">
-          <img src="img/logo.png" alt="Logo Kalumina" />
+          <img src="img/logo.png" alt="Kalumina Logo" class="logo-icon-img" />
+          <div class="logo-text">
+              <span class="brand-name">Kalumina</span>
+              <span class="tagline">Special needs personalized care. United community. Brighter outcomes.</span>
+          </div>
         </a>
         <nav>
-          <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Articles</a></li>
-            <li><a href="#">Explore Services</a></li>
-            <li><a href="#">Meet the Community</a></li>
-          </ul>
-        </nav>
+    <div class="nav-icons">
+        <div class="language-switcher">
+            <a href="#" class="lang-option" data-lang="en">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/512px-Flag_of_the_United_States.svg.png" alt="English" class="flag-icon" />
+            </a>
+            <a href="#" class="lang-option" data-lang="id">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Indonesia.svg/512px-Flag_of_Indonesia.svg.png" alt="Indonesia" class="flag-icon" />
+            </a>
+        </div>
+        <i class="fas fa-bars menu-icon"></i>
+    </div>
+</nav>
       </div>
     </header>
 
+    <div id="mobile-nav" class="nav-overlay">
+      <a href="javascript:void(0)" class="close-btn" id="close-nav-btn">&times;</a>
+      <div class="nav-overlay-content">
+        <a href="index.html">HOME PAGE</a>
+        <a href="index.html#about-us">ABOUT US</a>
+        <a href="#">EXPLORE SERVICES</a>
+        <a href="form.html" class="nav-blue-bg">AI PROFILING AND RECOMMENDATION</a>
+        <a href="index.html#find-community" class="nav-blue-bg">FIND YOUR COMMUNITY</a>
+        <a href="index.html#connect-experts" class="nav-blue-bg">CONNECT WITH EXPERTS</a>
+      </div>
+    </div>
+
     <main>
       <section class="hero">
-        <div class="container">
-          <h1>
+        <div class="hero-content">
+          <h1 class="lang-en">
             Indonesia's First AI-Powered Support for Special Needs Families
           </h1>
-          <p>
+          <h1 class="lang-id" style="display: none">
+            Dukungan AI Pertama di Indonesia untuk Keluarga Berkebutuhan Khusus
+          </h1>
+
+          <p class="lang-en">
             Connecting parents to personalized recommendations for special
-            schools, therapy centers, caregivers, and supportive communities -
-            all in one integrated platform.
+            schools, therapy centers, caregivers, and supportive communities.
+            All in one integrated platform.
           </p>
-          <div class="stats">
-            <div class="stat-item">
-              <h3>10K+</h3>
-              <p>Families Helped</p>
-            </div>
-            <div class="stat-item">
-              <h3>100+</h3>
-              <p>Partners</p>
-            </div>
-            <div class="stat-item">
-              <h3>95%</h3>
-              <p>Match Success</p>
-            </div>
-            <div class="stat-item">
-              <h3>24/7</h3>
-              <p>AI Support</p>
-            </div>
-          </div>
-          <a href="form.html" class="cta-button">Start Your Special Journey</a>
+          <p class="lang-id" style="display: none">
+            Menghubungkan orang tua dengan rekomendasi personal untuk sekolah
+            khusus, pusat terapi, pengasuh, dan komunitas pendukung. Semua dalam
+            satu platform terintegrasi.
+          </p>
+
+          <a href="form.html" class="cta-button">
+            <span class="lang-en">Start Your Special Journey Now!</span>
+            <span class="lang-id" style="display: none"
+              >Mulai Perjalanan Spesial Anda!</span
+            >
+            <i class="fas fa-arrow-right"></i>
+          </a>
         </div>
       </section>
 
-      <section class="testimonials">
+      <section id="about-us" class="about-us-section">
         <div class="container">
-          <h2>What they said about us</h2>
-          <div class="carousel">
-            <button class="arrow prev">&lt;</button>
-            <div class="carousel-content">
-              <div class="testimonial-card">
-                <img
-                  src="https://via.placeholder.com/100"
-                  alt="Rina and family"
-                />
-                <p>
-                  "After my son was diagnosed with autism, I felt lost...
-                  Kalumina helped me find verified, affordable therapy near home
-                  in minutes. Now my son has a routine, and I feel hopeful
-                  again."
-                </p>
-                <strong>Rina, mom of 5-year-old Adi with ASD</strong>
+          <div class="about-us-content">
+              <div class="about-us-text">
+                  <h2 class="lang-en">About Us</h2>
+                  <h2 class="lang-id" style="display:none;">Tentang Kami</h2>
+                  
+                  <div class="about-us-image">
+                      <img src="img/about-us-girl.png" alt="Happy girl in a supportive chair">
+                  </div>
+
+                  <p class="lang-en">Kalumina is a digital space created to support parents of children with special needs. We believe every child deserves the best opportunities to grow, learn, and thrive — and every parent deserves the right guidance and support along the way.</p>
+                  <p class="lang-en">Through AI profiling and personalized recommendations, Kalumina helps parents find special schools, therapy centers, and trusted caregivers tailored to their child’s unique needs. Beyond being a platform, Kalumina also connects families with experts and a supportive network, ensuring that no parent has to walk this journey alone.</p>
+                  <p class="lang-en">Our mission is simple: to make each step that once felt heavy become clearer, safer, and filled with hope. Because at Kalumina, every special journey deserves special support.</p>
+
+                  <p class="lang-id" style="display:none;">Kalumina adalah ruang digital yang diciptakan untuk mendukung orang tua dari anak-anak berkebutuhan khusus. Kami percaya setiap anak berhak mendapatkan kesempatan terbaik untuk tumbuh, belajar, dan berkembang — dan setiap orang tua berhak mendapatkan bimbingan dan dukungan yang tepat di sepanjang jalan.</p>
+                  <p class="lang-id" style="display:none;">Melalui profil AI dan rekomendasi personal, Kalumina membantu orang tua menemukan sekolah khusus, pusat terapi, dan pengasuh tepercaya yang disesuaikan dengan kebutuhan unik anak mereka. Lebih dari sekadar platform, Kalumina juga menghubungkan keluarga dengan para ahli dan jaringan pendukung, memastikan tidak ada orang tua yang harus menempuh perjalanan ini sendirian.</p>
+                  <p class="lang-id" style="display:none;">Misi kami sederhana: membuat setiap langkah yang dulu terasa berat menjadi lebih jelas, aman, dan penuh harapan. Karena di Kalumina, setiap perjalanan istimewa berhak mendapatkan dukungan istimewa.</p>
               </div>
-            </div>
-            <button class="arrow next">&gt;</button>
           </div>
         </div>
       </section>
 
-      <section class="experts">
+      <section class="page-content">
         <div class="container">
-          <h2>Connect with Experts</h2>
-          <div class="carousel">
-            <button class="arrow prev">&lt;</button>
-            <div class="carousel-content">
-              <div class="expert-card">
-                <img
-                  src="https://via.placeholder.com/80"
-                  alt="Dr. Maria Santoso"
-                />
+          <div id="find-community" class="content-card">
+            <div class="card-header">
+              <h2 class="lang-en" style="color: var(--accent-red);">Find Your Community</h2>
+              <h2 class="lang-id" style="display:none; color: var(--accent-red);">Temukan Komunitas Anda</h2>
+            </div>
+            <div class="community-list final-design">
+          <div class="community-item">
+            <img src="img/Down Syndrome Indonesia.jpg" alt="DSI Logo" class="community-logo-img">
+            <div class="community-info">
+                <h3><span class="lang-en">Down Syndrome Indonesia</span><span class="lang-id" style="display:none;">Ikatan Sindroma Down Indonesia</span> <i class="fab fa-facebook-square"></i></h3>
+                <p><i class="fas fa-globe"></i><span class="lang-en">Public group</span><span class="lang-id" style="display:none;">Grup publik</span> · 3.0K <span class="lang-en">Members</span><span class="lang-id" style="display:none;">Anggota</span></p>
+            </div>
+            <a href="https://web.facebook.com/groups/982211008597890" target="_blank" class="join-button"><span class="lang-en">Join Group</span><span class="lang-id" style="display:none;">Gabung</span></a>
+         </div>
+          <div class="community-item">
+            <img src="img/Rumah Ramah Rubella.jpg" alt="RRR Logo" class="community-logo-img">
+            <div class="community-info">
+                <h3>Rumah Ramah Rubella <i class="fab fa-facebook-square"></i></h3>
+                <p><i class="fas fa-globe"></i><span class="lang-en">Public group</span><span class="lang-id" style="display:none;">Grup publik</span> · 31.8K <span class="lang-en">Members</span><span class="lang-id" style="display:none;">Anggota</span></p>
+            </div>
+            <a href="https://web.facebook.com/groups/rumahramahrubella?locale=id_ID" target="_blank" class="join-button"><span class="lang-en">Join Group</span><span class="lang-id" style="display:none;">Gabung</span></a>
+          </div>
+          <div class="community-item">
+            <img src="img/community group icon_no profile.png" alt="Autis ADHD Logo" class="community-logo-img">
+            <div class="community-info">
+                <h3><span class="lang-en">Indonesia Peduli Autis dan ADHD</span><span class="lang-id" style="display:none;">Komunitas Peduli Autisme dan ADHD</span> <i class="fab fa-facebook-square"></i></h3>
+                <p><i class="fas fa-globe"></i><span class="lang-en">Public group</span><span class="lang-id" style="display:none;">Grup publik</span> · 12.8K <span class="lang-en">Members</span><span class="lang-id" style="display:none;">Anggota</span></p>
+            </div>
+            <a href="https://web.facebook.com/groups/352131764821921" target="_blank" class="join-button"><span class="lang-en">Join Group</span><span class="lang-id" style="display:none;">Gabung</span></a>
+          </div>
+        
+          <div class="community-item">
+            <img src="img/community group icon_no profile.png" alt="Cerebral Palsy Logo" class="community-logo-img">
+            <div class="community-info">
+                <h3>Cerebral Palsy Indonesia <i class="fab fa-facebook-square"></i></h3>
+                <p><i class="fas fa-globe"></i><span class="lang-en">Public group</span><span class="lang-id" style="display:none;">Grup publik</span> · 9.3K <span class="lang-en">Members</span><span class="lang-id" style="display:none;">Anggota</span></p>
+            </div>
+            <a href="https://web.facebook.com/groups/117433519743" target="_blank" class="join-button"><span class="lang-en">Join Group</span><span class="lang-id" style="display:none;">Gabung</span></a>
+          </div>
+          <div class="community-item">
+            <img src="img/SMART PARENTS WITH BC.jpg" alt="Smart Parents Logo" class="community-logo-img">
+            <div class="community-info">
+                <h3>Smart Parents with BC <i class="fab fa-facebook-square"></i></h3>
+                <p><i class="fas fa-lock"></i><span class="lang-en">Private group</span><span class="lang-id" style="display:none;">Grup privat</span> · 1.0K <span class="lang-en">Members</span><span class="lang-id" style="display:none;">Anggota</span></p>
+            </div>
+            <a href="https://www.facebook.com/groups/407286183655305/" target="_blank" class="join-button"><span class="lang-en">Join Group</span><span class="lang-id" style="display:none;">Gabung</span></a>
+           </div>
+
+            </div>
+            <a href="#" class="see-all-link">
+              <span class="lang-en">and many more coming soon</span>
+              <span class="lang-id" style="display:none;">dan banyak lagi yang akan segera bergabung</span>
+            </a>
+          </div>
+
+          <div id="connect-experts" class="content-card expert-section">
+            <div class="card-header">
+              <h2 class="lang-en" style="color: var(--accent-red);">Connect with Experts</h2>
+              <h2 class="lang-id" style="display: none; color: var(--accent-red);">Terhubung dengan Ahli</h2>
+            </div>
+            <div class="expert-list final-expert-design">
+    <div class="expert-card">
+        <div class="expert-photo">
+            <img src="img/dokter1.jpg" alt="Dr. Maria Santoso">
+        </div>
+        <div class="expert-main-content">
+            <div class="expert-info">
                 <h3>Dr. Maria Santoso</h3>
-                <span class="tag orange">Sensory Expert</span>
-                <div class="card-buttons">
-                  <button class="cred">View Credentials</button>
-                  <button class="ins">Insurance</button>
+                <p class="expert-title"><span class="lang-en">Sensory Expert</span><span class="lang-id" style="display:none;">Ahli Sensorik</span></p>
+                <div class="expert-details">
+                    <p><i class="fas fa-briefcase"></i> <span class="lang-en">12 Years</span><span class="lang-id" style="display:none;">12 Tahun</span></p>
+                    <p><i class="fas fa-star"></i> 4.3/5 (83)</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Bandung</p>
                 </div>
-                <p class="review">4.8/5 (98 parent reviews)</p>
-                <p class="description">
-                  Pediatric OT specializing in sensory processing and fine motor
-                  skills...
-                </p>
-                <p class="location">Location: Bandung City</p>
-                <a href="#" class="book-now">BOOK NOW</a>
-              </div>
-              <div class="expert-card">
-                <img
-                  src="https://via.placeholder.com/80"
-                  alt="Dr. Rachel Sutiasa"
-                />
-                <h3>Dr. Rachel Sutiasa</h3>
-                <span class="tag orange">ASD Specialist</span>
-                <div class="card-buttons">
-                  <button class="cred">View Credentials</button>
-                  <button class="ins">Insurance</button>
-                </div>
-                <p class="review">4.9/5 (127 parent reviews)</p>
-                <p class="description">
-                  15+ years with children with autism and developmental
-                  delays...
-                </p>
-                <p class="location">Location: Tangerang, Jakarta</p>
-                <a href="#" class="book-now">BOOK NOW</a>
-              </div>
             </div>
-            <button class="arrow next">&gt;</button>
+            <div class="expert-actions">
+                <a href="#" class="credentials-button"><span class="lang-en">View Credentials</span><span class="lang-id" style="display:none;">Lihat Kredensial</span></a>
+                <a href="detail.html" class="book-button"><span class="lang-en">Book Consultation</span><span class="lang-id" style="display:none;">Jadwalkan Konsultasi</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="expert-card">
+        <div class="expert-photo">
+            <img src="img/dokter2.jpg" alt="Dr. Rachel Sutiasa">
+        </div>
+        <div class="expert-main-content">
+            <div class="expert-info">
+                <h3>Dr. Rachel Sutiasa</h3>
+                <p class="expert-title"><span class="lang-en">ASD Specialist</span><span class="lang-id" style="display:none;">Spesialis ASD</span></p>
+                <div class="expert-details">
+                    <p><i class="fas fa-briefcase"></i> <span class="lang-en">7 Years</span><span class="lang-id" style="display:none;">7 Tahun</span></p>
+                    <p><i class="fas fa-star"></i> 4.3/5 (83)</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Tangerang, Jakarta</p>
+                </div>
+            </div>
+            <div class="expert-actions">
+                <a href="#" class="credentials-button"><span class="lang-en">View Credentials</span><span class="lang-id" style="display:none;">Lihat Kredensial</span></a>
+                <a href="detail.html" class="book-button"><span class="lang-en">Book Consultation</span><span class="lang-id" style="display:none;">Jadwalkan Konsultasi</span></a>
+            </div>
+        </div>
+    </div>
+            </div>
           </div>
         </div>
       </section>
+  <div class="testimonial-wrapper">
+            <div class="container">
+                <div class="content-card testimonial-card-new">
+                    <div class="card-header">
+                        <h2 class="lang-en">What They Said About Us</h2>
+                        <h2 class="lang-id" style="display:none;">Apa Kata Mereka Tentang Kami</h2>
+                        <a href="#" class="arrow-link"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="testimonial-body">
+                        <img src="img/testimonial-rina.png" alt="Rina and family" class="testimonial-avatar" />
+                        <div class="testimonial-content">
+                            <p class="lang-en">"After my son was diagnosed with autism, I felt lost — every clinic I found was too expensive or too far. Kalumina helped me find verified, affordable therapy near home in minutes. Now my son has a routine, and I feel hopeful again."</p>
+                            <p class="lang-id" style="display:none;">"Setelah anak saya didiagnosis autisme, saya merasa tersesat — setiap klinik terlalu mahal atau terlalu jauh. Kalumina membantu saya menemukan terapi terverifikasi dan terjangkau di dekat rumah dalam hitungan menit. Sekarang anak saya punya rutinitas, dan saya merasa penuh harapan lagi."</p>
+                            <strong>Rina, mom of 5-year-old Adi with ASD</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="final-cta">
+            <div class="container">
+                <p class="lang-en">Connecting parents to personalized recommendations for special schools, therapy centers, and supportive communities. All in one integrated platform.</p>
+                <p class="lang-id" style="display:none;">Menghubungkan orang tua dengan rekomendasi personal untuk sekolah, pusat terapi, dan komunitas pendukung dalam satu platform terintegrasi.</p>
+<a href="https://wa.me/6281313114440" class="whatsapp-icon" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+            </div>
+        </section>
     </main>
 
     <footer>
-      <div class="container">
-        <p>&copy; 2025 Kalumina. All Rights Reserved.</p>
-      </div>
+        <div class="container stats">
+            <div class="stat-item">
+                <h3 class="lang-en">10K+</h3>
+                <h3 class="lang-id" style="display:none;">10R+</h3>
+                <p class="lang-en">Families Helped</p>
+                <p class="lang-id" style="display:none;">Keluarga Terbantu</p>
+            </div>
+            <div class="stat-item">
+                <h3>100+</h3>
+                <p class="lang-en">Partners</p>
+                <p class="lang-id" style="display:none;">Mitra</p>
+            </div>
+            <div class="stat-item">
+                <h3>95%</h3>
+                <p class="lang-en">Match Success</p>
+                <p class="lang-id" style="display:none;">Kecocokan Berhasil</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p class="lang-en">AI Support</p>
+                <p class="lang-id" style="display:none;">Dukungan AI</p>
+            </div>
+        </div>
     </footer>
-
+    </main>
     <script src="js/script.js"></script>
   </body>
 </html>
